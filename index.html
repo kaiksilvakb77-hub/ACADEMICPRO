@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner Académico Pro | IA Especialista em Engenharia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/docx@8.2.2/build/index.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .step-content { display: none; }
+        .step-content.active { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .premium-card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; transition: all 0.2s ease; }
+        .option-active { border: 2px solid #4f46e5 !important; background: #f8fafc; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #4f46e5, #ec4899); transition: width 0.4s ease; }
+        .ai-brain-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <nav class="h-16 border-b border-slate-200 bg-white/80 backdrop-blur-md flex items-center px-6 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto w-full flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center shadow-lg">
+                    <i data-lucide="brain-circuit" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="font-bold tracking-tight">ACADEMIC<span class="text-indigo-600">PRO</span> <span class="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded ml-1">COGNITIVE ENGINE</span></span>
+            </div>
+            <div id="ai-learning-status" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-900 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 ai-brain-pulse"></span>
+                <span class="text-[10px] font-bold text-white uppercase tracking-wider" id="status-text">Pensamento Profundo Ativo</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto w-full px-4 py-12">
+        
+        <!-- PASSO 1: UPLOAD -->
+        <div id="step-1" class="step-content active">
+            <div class="mb-10 text-center">
+                <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Cognição de Engenharia 2026</h1>
+                <p class="text-slate-500 text-lg">Digitalize documentos complexos. A IA agora utiliza raciocínio lógico para decifrar caligrafias técnicas.</p>
+            </div>
+
+            <div id="drop-zone" class="premium-card p-16 border-dashed border-2 border-slate-300 text-center cursor-pointer hover:border-indigo-400 hover:bg-slate-50 transition-all group">
+                <input id="file-upload" type="file" accept="image/*" multiple class="hidden" />
+                <i data-lucide="scan-eye" class="w-12 h-12 text-slate-400 mx-auto mb-4 group-hover:text-indigo-600"></i>
+                <h3 class="text-lg font-bold text-slate-700">Deposite os seus manuscritos aqui</h3>
+                <p class="text-sm text-slate-500">Imagens de alta resolução garantem melhor raciocínio.</p>
+            </div>
+
+            <div id="file-list" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8"></div>
+
+            <div class="mt-12 flex justify-end">
+                <button onclick="nextStep(2)" id="btn-next-1" disabled class="bg-slate-900 hover:bg-slate-800 text-white px-8 py-3.5 rounded-xl font-bold disabled:opacity-30 flex items-center gap-2 shadow-lg">
+                    IDENTIFICAR CONTEXTO <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PASSO 2: METADADOS -->
+        <div id="step-2" class="step-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold">Contexto Técnico</h2>
+                <p class="text-slate-500">Informar a disciplina reduz significativamente os "caracteres estranhos".</p>
+            </div>
+            <div class="premium-card p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Área Específica</label>
+                    <select id="doc-area" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                        <option value="Cálculo e Álgebra">Cálculo e Álgebra (Derivadas, Integrais)</option>
+                        <option value="Física e Mecânica">Física e Mecânica (Vectores, Forças)</option>
+                        <option value="Engenharia Civil/Estruturas">Engenharia Civil (Momento, Tensão)</option>
+                        <option value="Engenharia Eletrotécnica">Eletrotécnica (Circuitos, Impedância)</option>
+                        <option value="Química/Termodinâmica">Química / Termodinâmica</option>
+                        <option value="Notas Gerais">Notas Gerais / Texto Académico</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Idioma Predominante</label>
+                    <select id="doc-lang" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                        <option value="Português">Português (Portugal)</option>
+                        <option value="Inglês">Inglês Técnico</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Título do Documento</label>
+                    <input type="text" id="doc-title" placeholder="Ex: Análise de Estruturas II" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                </div>
+            </div>
+            <div class="mt-10 flex justify-between">
+                <button onclick="nextStep(1)" class="text-slate-500 font-bold">VOLTAR</button>
+                <button onclick="nextStep(3)" class="bg-indigo-600 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg">CONFIGURAR RACIOCÍNIO</button>
+            </div>
+        </div>
+
+        <!-- PASSO 3: MODO IA AGÊNTICA -->
+        <div id="step-3" class="step-content">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold">Modo de Processamento</h2>
+                <p class="text-slate-500">Escolha o nível de profundidade analítica.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div onclick="selectMode('fast')" id="mode-fast" class="premium-card p-8 cursor-pointer hover:border-indigo-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="zap" class="text-amber-500"></i>
+                        <h3 class="font-bold">Digitalização Direta</h3>
+                    </div>
+                    <p class="text-sm text-slate-500">Rápido, ideal para textos impressos nítidos.</p>
+                </div>
+                <div onclick="selectMode('expert')" id="mode-expert" class="premium-card p-8 cursor-pointer option-active">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="brain" class="text-indigo-600"></i>
+                        <h3 class="font-bold">Pensamento Profundo (Recomendado)</h3>
+                    </div>
+                    <p class="text-sm text-slate-500">A IA "raciocina" sobre cada parágrafo, elimina erros de OCR e reconstrói fórmulas matemáticas logicamente.</p>
+                </div>
+            </div>
+            <div class="mt-12 flex justify-center">
+                <button onclick="startAIEngine()" class="bg-slate-900 text-white px-12 py-4 rounded-xl font-bold flex items-center gap-3 shadow-xl">
+                    INICIAR PENSAMENTO PROFUNDO <i data-lucide="cpu" class="animate-pulse"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PASSO 4: PROCESSAMENTO ATIVO -->
+        <div id="step-4" class="step-content">
+            <div id="processing-ui" class="py-10">
+                <div class="text-center mb-12">
+                    <div class="w-20 h-20 bg-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl rotate-3">
+                        <i data-lucide="activity" class="text-white w-10 h-10"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold" id="proc-title">Raciocinando...</h2>
+                    <p class="text-slate-500" id="proc-subtitle">A eliminar interferências visuais</p>
+                </div>
+                
+                <div class="max-w-md mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between text-[10px] font-black text-slate-400 uppercase mb-3">
+                            <span>Integridade dos Dados</span>
+                            <span id="proc-percent">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="proc-bar" class="progress-bar w-0"></div>
+                        </div>
+                    </div>
+
+                    <div id="ai-logs" class="bg-slate-900 text-indigo-300 p-4 rounded-xl font-mono text-[10px] h-32 overflow-y-auto space-y-1">
+                        <div>> Inicializando núcleos de visão...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="editor-ui" class="hidden animate-fadeIn">
+                <div class="flex justify-between items-end mb-4">
+                    <h3 class="font-bold text-slate-800 text-xl">Documento Refinado</h3>
+                    <button onclick="copyContent()" class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i data-lucide="copy" class="w-4 h-4"></i> COPIAR</button>
+                </div>
+                <textarea id="output-text" class="w-full h-[55vh] p-8 premium-card font-serif text-lg leading-relaxed mb-6 focus:ring-2 focus:ring-indigo-500 shadow-inner overflow-y-auto" spellcheck="false"></textarea>
+                <div class="flex justify-between">
+                    <button onclick="location.reload()" class="text-slate-400 font-bold">RECOMEÇAR</button>
+                    <button onclick="generateDOCX()" class="bg-indigo-600 text-white px-10 py-4 rounded-xl font-bold shadow-lg flex items-center gap-2">EXPORTAR PARA WORD <i data-lucide="file-text"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+        const apiKey = ""; 
+        let filesQueue = [];
+        let specialistMode = 'expert';
+        
+        // Memória cognitiva para evitar repetição de erros
+        let cognitiveState = {
+            styleGuide: "",
+            disciplineContext: "",
+            errorBlacklist: ["", "Â", "Ã", "undefined", "[object]"],
+            iterationLessons: []
+        };
+
+        const fileInput = document.getElementById('file-upload');
+        const dropZone = document.getElementById('drop-zone');
+        const fileList = document.getElementById('file-list');
+
+        dropZone.onclick = () => fileInput.click();
+        fileInput.onchange = (e) => handleFiles(e.target.files);
+        
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    filesQueue.push({ name: file.name, base64: ev.target.result.split(',')[1], preview: ev.target.result });
+                    renderFileList();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderFileList() {
+            fileList.innerHTML = filesQueue.map((f, i) => `
+                <div class="relative group aspect-[3/4] rounded-xl overflow-hidden border shadow-sm bg-white">
+                    <img src="${f.preview}" class="w-full h-full object-cover">
+                    <div class="absolute top-2 right-2">
+                        <button onclick="removeFile(${i})" class="bg-red-500 text-white p-1 rounded-md shadow-lg"><i data-lucide="x" class="w-3 h-3"></i></button>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('btn-next-1').disabled = filesQueue.length === 0;
+            lucide.createIcons();
+        }
+
+        function removeFile(i) { filesQueue.splice(i, 1); renderFileList(); }
+
+        function nextStep(s) {
+            document.querySelectorAll('.step-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(`step-${s}`).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function selectMode(m) {
+            specialistMode = m;
+            document.querySelectorAll('#step-3 .premium-card').forEach(c => c.classList.remove('option-active'));
+            document.getElementById(`mode-${m}`).classList.add('option-active');
+        }
+
+        function logToAI(msg) {
+            const logs = document.getElementById('ai-logs');
+            const div = document.createElement('div');
+            div.innerText = `> ${msg}`;
+            logs.appendChild(div);
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        // MOTOR DE RACIOCÍNIO PROFUNDO
+        async function startAIEngine() {
+            nextStep(4);
+            const area = document.getElementById('doc-area').value;
+            const lang = document.getElementById('doc-lang').value;
+            let finalOutput = "";
+            const total = filesQueue.length;
+
+            document.getElementById('ai-learning-status').classList.remove('hidden');
+
+            for (let i = 0; i < total; i++) {
+                updateProgress(i, total, "Analisando estrutura visual...");
+                logToAI(`A processar página ${i+1}...`);
+
+                // PROMPT DE VISÃO E RACIOCÍNIO (Chain of Thought)
+                const cognitivePrompt = `
+                    Você é um Especialista em Visão Computacional e Engenharia. 
+                    CONTEXTO: ${area} | IDIOMA: ${lang}.
+
+                    INSTRUÇÕES RÍGIDAS:
+                    1. Primeiro, descreva silenciosamente o que vê (caligrafia, tabelas, fórmulas).
+                    2. Transcreva o texto eliminando qualquer ruído visual ou manchas.
+                    3. Se encontrar uma fórmula matemática, use notação clara (ex: f(x) = x^2).
+                    4. NUNCA gere caracteres estranhos como "" ou sequências sem sentido. Se não entender uma palavra, use [ilegível].
+                    5. Se for uma anotação técnica, ajuste o vocabulário para a área de ${area}.
+                    6. Lições de páginas anteriores: ${cognitiveState.iterationLessons.slice(-2).join(' | ')}.
+
+                    TEXTO FINAL:
+                `;
+
+                try {
+                    logToAI("Aplicando filtros de redução de ruído...");
+                    let pageText = await callGemini(filesQueue[i].base64, cognitivePrompt);
+                    
+                    // Validação de sanidade do output
+                    if (specialistMode === 'expert') {
+                        logToAI("Validando integridade técnica do texto...");
+                        const validationPrompt = `
+                            Analise este texto extraído por OCR: "${pageText.substring(0, 500)}..."
+                            Ele contém caracteres estranhos, erros de codificação ou gibberish?
+                            Responda apenas com um JSON: {"isClean": true/false, "fix": "texto_corrigido_se_necessario", "lesson": "o_que_aprender_com_este_erro"}
+                        `;
+                        const validationRes = await callGeminiText(validationPrompt);
+                        try {
+                            const valData = JSON.parse(validationRes.replace(/```json|```/g, ''));
+                            if (!valData.isClean && valData.fix) {
+                                logToAI("Correção cognitiva aplicada com sucesso.");
+                                pageText = valData.fix;
+                            }
+                            cognitiveState.iterationLessons.push(valData.lesson || "Manter consistência visual");
+                        } catch(e) { /* fallback */ }
+                    }
+
+                    finalOutput += `--- PÁGINA ${i+1} ---\n\n${pageText}\n\n`;
+                } catch(e) {
+                    logToAI("ERRO: Falha na rede neural. Tentando bypass...");
+                    finalOutput += `[Erro no processamento da página ${i+1}]\n`;
+                }
+            }
+
+            finishProcessing(finalOutput);
+        }
+
+        async function callGemini(base64, prompt) {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: "image/jpeg", data: base64 } }] }],
+                    generationConfig: { temperature: 0.1, topP: 0.8 } // Menor temperatura = menos "loucura"/estranheza
+                })
+            });
+            const data = await res.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+
+        async function callGeminiText(prompt) {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            const data = await res.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+
+        function updateProgress(i, total, status) {
+            const p = Math.round(((i + 1) / total) * 100);
+            document.getElementById('proc-bar').style.width = `${p}%`;
+            document.getElementById('proc-percent').innerText = `${p}%`;
+            document.getElementById('proc-subtitle').innerText = status;
+        }
+
+        function finishProcessing(text) {
+            document.getElementById('processing-ui').classList.add('hidden');
+            document.getElementById('editor-ui').classList.remove('hidden');
+            document.getElementById('output-text').value = text.trim();
+            logToAI("Processamento concluído.");
+        }
+
+        function copyContent() {
+            const el = document.getElementById('output-text');
+            el.select();
+            document.execCommand('copy');
+            alert("Copiado!");
+        }
+
+        function generateDOCX() {
+            const { Document, Packer, Paragraph, TextRun, AlignmentType } = docx;
+            const title = document.getElementById('doc-title').value || "DOCUMENTO ACADEMICO";
+
+            const doc = new Document({
+                sections: [{
+                    properties: { page: { margin: { top: 1134, left: 1701, bottom: 1134, right: 1134 } } },
+                    children: document.getElementById('output-text').value.split('\n').map(line => 
+                        new Paragraph({
+                            alignment: AlignmentType.JUSTIFY,
+                            spacing: { line: 360 },
+                            children: [new TextRun({ text: line, size: 24, font: "Times New Roman" })]
+                        })
+                    )
+                }]
+            });
+
+            Packer.toBlob(doc).then(blob => {
+                saveAs(blob, `${title}.docx`);
+            });
+        }
+    </script>
+</body>
+</html>
+
